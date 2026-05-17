@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Ali Amir | Portfolio</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLING (Modern Aesthetic Theme) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fdfbf7; /* Premium Light Cream */
+            color: #232323; /* Dark Charcoal Text */
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 90px 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: #8a7a5f;
+            margin: 15px auto 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #232323;
+            color: #fdfbf7;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid #232323;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: #232323;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            border-bottom: 1px solid #f4f0e6;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #8a7a5f;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #232323;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #8a7a5f;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #f4f0e6; /* Soft Beige Accent */
+            padding: 0 20px;
+        }
+
+        .hero-content h3 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #8a7a5f;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: #555;
+        }
+
+        /* --- About Section --- */
+        .about-section {
+            background-color: #fdfbf7;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: #444;
+        }
+
+        .about-location {
+            margin-top: 25px;
+            font-size: 1.05rem;
+            color: #8a7a5f;
+            font-weight: 500;
+        }
+
+        /* --- Services Section --- */
+        .services-section {
+            background-color: #fdfbf7;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: #f4f0e6;
+            padding: 40px 30px;
+            border-radius: 6px;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: #8a7a5f;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+        }
+
+        /* --- Projects Section --- */
+        .projects-section {
+            background-color: #f4f0e6;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: #fdfbf7;
+            min-height: 280px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px;
+            border: 1px solid #e1dbcd;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            transform: translateY(-5px);
+        }
+
+        .project-icon-top {
+            font-size: 2rem;
+            color: #8a7a5f;
+            margin-bottom: 15px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .project-info p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .project-click-tip {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #8a7a5f;
+        }
+
+        /* --- Dynamic Popup / Modal Box --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(35, 35, 35, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background-color: #fdfbf7;
+            max-width: 650px;
+            width: 90%;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            position: relative;
+            transform: translateY(-30px);
+            transition: transform 0.4s ease;
+        }
+
+        .modal-overlay.open .modal-box {
+            transform: translateY(0);
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #8a7a5f;
+            transition: color 0.2s;
+        }
+
+        .close-modal-btn:hover {
+            color: #232323;
+        }
+
+        .modal-header-icon {
+            font-size: 3rem;
+            color: #8a7a5f;
+            margin-bottom: 15px;
+        }
+
+        .modal-box h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-box p {
+            color: #555;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+        }
+
+        .modal-features {
+            background-color: #f4f0e6;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+
+        .modal-features h4 {
+            margin-bottom: 10px;
+            color: #232323;
+        }
+
+        .modal-features ul {
+            list-style-position: inside;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .modal-features li {
+            margin-bottom: 5px;
+        }
+
+        /* --- Contact Section --- */
+        .contact-section {
+            background-color: #fdfbf7;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #e1dbcd;
+            background-color: #f4f0e6;
+            border-radius: 4px;
+            color: #232323;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: #8a7a5f;
+        }
+
+        .social-links h3 {
+            margin-bottom: 20px;
+        }
+
+        .social-links p {
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+            color: #8a7a5f;
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-item a {
+            color: #232323;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #8a7a5f;
+        }
+
+        .social-links .icons {
+            margin-top: 25px;
+        }
+
+        .social-links .icons a {
+            font-size: 1.8rem;
+            color: #232323;
+            margin-right: 25px;
+            transition: color 0.3s;
+        }
+
+        .social-links .icons a:hover {
+            color: #8a7a5f;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #232323;
+            color: #fdfbf7;
+            font-size: 0.9rem;
+        }
+
+        /* --- JS Animation Elements --- */
+        .typing-text {
+            color: #8a7a5f;
+            border-right: 2px solid #8a7a5f;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 20px; }
+            .nav-links { display: none; } 
+            .hero-content h1 { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">Muhammad Ali Amir<span>.</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h3>Welcome to my digital space</h3>
+            <h1>Hi, I am <br><span class="typing-text"></span></h1>
+            <p>Crafting high-quality web experiences, structured layouts, and innovative software solutions with a premium, minimalist touch.</p>
+            <a href="#projects" class="btn">Explore My Work</a>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="about-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>I am a focused CIT (Computer Information Technology) student with a deep passion for web design and programming architecture. My journey involves creating streamlined user interfaces and logical, clean digital frameworks. Looking ahead, my ultimate long-term goal is to pioneer my own tech landscape by developing custom-built, highly functional applications designed to solve real-world problems efficiently.</p>
+                <div class="about-location">
+                    <i class="fas fa-map-marker-alt"></i> Islamabad, Pakistan
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title">What I Do</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Custom Web Building</h3>
+                    <p>Structuring clean, valid markup alongside responsive elements to deliver aesthetic and reliable front-end structures.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-cubes"></i>
+                    <h3>CMS Deployment</h3>
+                    <p>Managing dynamic digital control panels, content setups, and tailored interface designs for personal and business solutions.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Application Design</h3>
+                    <p>Conceptualizing interface architectures and logical flows for modern software applications geared toward future release.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                
+                <!-- Project 1 -->
+                <div class="project-card" onclick="openProject('clothing')">
+                    <div class="project-icon-top"><i class="fas fa-tshirt"></i></div>
+                    <div class="project-info">
+                        <h3>Clothing Brand Landing Page</h3>
+                        <p>A sleek, dynamic interface design optimized for modern premium apparel showcases and quick user actions.</p>
+                        <span class="project-click-tip">Click to View Concept →</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card" onclick="openProject('realestate')">
+                    <div class="project-icon-top"><i class="fas fa-building"></i></div>
+                    <div class="project-info">
+                        <h3>Real Estate Conversion Page</h3>
+                        <p>A structured UI concept targeted to streamline property exploration and maximize lead generation data capture.</p>
+                        <span class="project-click-tip">Click to View Concept →</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card" onclick="openProject('techapp')">
+                    <div class="project-icon-top"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="project-info">
+                        <h3>SaaS Tech Application Layout</h3>
+                        <p>A future-driven minimal dashboard landing page built to present custom-developed application architectures.</p>
+                        <span class="project-click-tip">Click to View Concept →</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Modal System -->
+    <div class="modal-overlay" id="projectModal" onclick="closeProject(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <span class="close-modal-btn" onclick="closeProject(force=true)">&times;</span>
+            <div id="modalIcon" class="modal-header-icon"></div>
+            <h2 id="modalTitle">Project Title</h2>
+            <p id="modalDesc">Project description goes here.</p>
+            <div class="modal-features">
+                <h4>Key Framework Elements:</h4>
+                <ul id="modalFeaturesList">
+                    <!-- Features dynamic loading via JS -->
+                </ul>
+            </div>
+            <button class="btn" onclick="closeProject(force=true)">Close Preview</button>
+        </div>
+    </div>
+
+    <!-- Contact & Socials Section -->
+    <section id="contact" class="contact-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="contact-container">
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message or Project Vision" rows="5" required></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+                
+                <div class="social-links">
+                    <h3>Contact Details</h3>
+                    <p>Have an inquiry or want to collaborate on a new build? Reach out through any of the platforms below.</p>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:as@example.com">as1587874@gmail.com</a>
+                    </div>
+                    
+            
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Muhammad Ali Amir. All Rights Reserved.</p>
+    </footer>
+
+    <!-- --- JAVASCRIPT CODE --- -->
+    <script>
+        // --- Project Modal Data System ---
+        const projectData = {
+            clothing: {
+                title: "Premium Clothing Brand Landing Page",
+                icon: "<i class='fas fa-tshirt'></i>",
+                desc: "This design focuses on a minimal look for premium fashion stores. It includes dynamic banner slides, responsive product sorting grids, and optimized visual aesthetics to highlight brand quality cleanly without cluttering the screen.",
+                features: ["Aesthetic Minimal Product Grid", "Fully Responsive Layout for Mobile", "Interactive UI Hover Transitions", "Optimized CSS Imagery Management"]
+            },
+            realestate: {
+                title: "Real Estate & Lead Capture System",
+                icon: "<i class='fas fa-building'></i>",
+                desc: "A highly targeted architectural interface planned for modern construction and reality agencies. It features streamlined form layouts designed to turn casual site traffic into concrete lead generation pools.",
+                features: ["Conversion-Optimized Contact Funnels", "Grid Architecture for Property Displays", "Clean Typography and High Scannability", "Lightweight Javascript Validations"]
+            },
+            techapp: {
+                title: "SaaS Tech Application Architecture",
+                icon: "<i class='fas fa-mobile-alt'></i>",
+                desc: "A preview layout showing the core operational look of a custom tech software application. This model introduces clean navigation, dashboard summary layouts, and clean user-action buttons.",
+                features: ["Modern SaaS Utility Layout", "Interactive Dynamic Typing Features", "Clean Dashboard Control Concepts", "Optimized Front-End Speed Structures"]
+            }
+        };
+
+        function openProject(key) {
+            const data = projectData[key];
+            document.getElementById('modalIcon').innerHTML = data.icon;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDesc').textContent = data.desc;
+            
+            const listContainer = document.getElementById('modalFeaturesList');
+            listContainer.innerHTML = "";
+            data.features.forEach(feat => {
+                const li = document.createElement('li');
+                li.textContent = feat;
+                listContainer.appendChild(li);
+            });
+
+            document.getElementById('projectModal').classList.add('open');
+        }
+
+        function closeProject(event, force = false) {
+            if (force || event.target === document.getElementById('projectModal')) {
+                document.getElementById('projectModal').classList.remove('open');
+            }
+        }
+
+        // --- Dynamic Typing Effect ---
+        const phrases = ["Muhammad Ali Amir.", "a CIT Student.", "a Web Developer.", "a Future App Creator."];
+        let currentIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        const typingSpeed = 100;
+        const erasingSpeed = 60;
+        const delayBetweenPhrases = 2000;
+
+        function type() {
+            const currentPhrase = phrases[currentIdx];
+            const textContainer = document.querySelector('.typing-text');
+            
+            if (isDeleting) {
+                textContainer.textContent = currentPhrase.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                textContainer.textContent = currentPhrase.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            if (!isDeleting && charIdx === currentPhrase.length) {
+                isDeleting = true;
+                setTimeout(type, delayBetweenPhrases);
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                currentIdx = (currentIdx + 1) % phrases.length;
+                setTimeout(type, 300);
+            } else {
+                setTimeout(type, isDeleting ? erasingSpeed : typingSpeed);
+            }
+        }
+
+        // --- Intersection Observer for Scroll Fade-in ---
+        const sections = document.querySelectorAll('.scroll-reveal');
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            type(); 
+            sections.forEach(sec => sectionObserver.observe(sec)); 
+        });
+    </script>
+</body>
+</html>
